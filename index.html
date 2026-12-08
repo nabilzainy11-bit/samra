@@ -588,6 +588,11 @@ kbd{display:inline-block;min-width:26px;padding:1px 8px;border-radius:7px;backgr
 .swnote{margin-top:18px;font-size:14px;color:var(--mute)}
 .swclose{margin-top:18px}
 @media (max-width:760px){.swgrid{grid-template-columns:1fr}.swcard{padding:18px;display:flex;align-items:center;gap:14px;text-align:right}.swcard .e{font-size:48px}.swcard h3{margin:0}.swbtn span{display:none}}
+/* أيقونات بدل الإيموجيات (icons.js): خط واحد ولون ذهبي فخم */
+svg.ei.big{color:var(--gold);stroke-width:1.4;filter:drop-shadow(0 0 14px rgba(255,207,92,.3))}
+.stArt svg.ei.big,.gart svg.ei.big,.swcard svg.ei.big{color:inherit;filter:none}
+.cat .ic svg.ei{color:var(--gold);stroke-width:1.5;filter:drop-shadow(0 0 10px rgba(255,207,92,.25))}
+svg.ei{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
 </style>
 </head>
 <body>
@@ -991,6 +996,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 8px;border-radius:7px;backgr
 <div id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="icons.js"></script>
 <script src="data.js"></script>
 <script src="extra_data.js"></script>
 <script>
