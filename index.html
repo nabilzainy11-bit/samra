@@ -300,7 +300,9 @@ h2.title{font-family:Alexandria;font-weight:700;font-size:clamp(30px,4vw,46px);l
 
 /* ---- 2 ---- */
 .pin.light{background:radial-gradient(ellipse at 50% 40%,#fffaf0,#f1e2c8 55%,#dcc29b);color:#2a1840}
-.lw{position:absolute;top:44%;font-family:Alexandria;font-weight:900;font-size:clamp(64px,12vw,190px);line-height:1;color:#3a2350;will-change:transform,opacity}
+/* حجم الكلمتين محسوب على المساحة اللي جنب الفانوس عشان ما يدخل عليهم (بأي خط وأي مقاس شاشة) */
+.lw{position:absolute;top:44%;font-family:Alexandria;font-weight:900;font-size:clamp(40px,8.2vw,180px);line-height:1;color:#3a2350;will-change:transform,opacity}
+@media(max-width:760px){.lw{font-size:clamp(40px,12vw,90px)}}
 .lw small{display:block;font-family:IBM Plex Sans Arabic;font-weight:500;font-size:clamp(13px,1.2vw,17px);color:#7a6280;margin-top:16px;line-height:1.5}
 .lw1{right:6vw;text-align:right}.lw2{left:6vw;text-align:left}
 .fan{position:absolute;left:50%;top:0;width:0;height:100%;will-change:transform}
@@ -410,7 +412,8 @@ h2.title{font-family:Alexandria;font-weight:700;font-size:clamp(30px,4vw,46px);l
 
 @media (max-width:760px){
   .grow{grid-template-columns:1fr;text-align:center;gap:20px}.grow .gart{order:-1}.gnum{display:none}.gtxt p{margin-inline:auto}
-  .lw{top:14vh}.lw1{right:6vw}.lw2{left:auto;right:6vw;top:30vh;text-align:right}
+  /* على الجوال الكلمتين تحت الفانوس عشان ما يدخل عليهم */
+  .lw{top:50vh}.lw1{right:6vw;left:6vw}.lw2{left:6vw;right:6vw;top:62vh;text-align:right}
   .feats{left:6vw;right:6vw;top:auto;bottom:6vh;transform:none}
   .cap1{display:none}
 }
