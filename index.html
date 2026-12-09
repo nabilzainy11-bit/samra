@@ -472,6 +472,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
 /* زر «تغيير اللعبة» وقائمته */
 .swbtn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;font-weight:700;font-size:16px;color:var(--gold);background:rgba(255,207,92,.1);box-shadow:inset 0 0 0 1.5px rgba(255,207,92,.4);transition:background .2s,transform .15s}
+.top .row{gap:8px}.swbtn.hmbtn{color:var(--ink,#f7f2ff);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px var(--line)}.swbtn.rsbtn{color:#8ff0e4;background:rgba(46,196,182,.1);box-shadow:inset 0 0 0 1.5px rgba(46,196,182,.4)}
+.swbtn:hover{transform:translateY(-2px)}
+@media(max-width:760px){.top .row{flex-wrap:nowrap;gap:6px}.top .swbtn{height:40px;padding:0 11px}.top .row .btn.sm{padding:8px 10px;font-size:13px}}
 .swbtn:hover{background:rgba(255,207,92,.2);transform:translateY(-1px)}
 #switcher{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,5,20,.88);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
 #switcher.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s}
@@ -1294,10 +1297,22 @@ function irisIn(el){const p=lastPt&&Date.now()-lastPt.t<1500?lastPt:{x:innerWidt
   const START={qa:'qaSetup',l:'lSetup',m:'mSetup',i:'iSetup',t:'tSetup',f:'fSetup'};
   const PLAYING=['qaBoard','lBoard','mReveal','mGame','iReveal','iPlay','tPlay','fPlay'];
   const sw=$('#switcher');
+  /* فوق على اليسار في كل لعبة: تغيير اللعبة + إعادة اللعبة + البداية */
+  const mk=(cls,html,title,fn)=>{const b=document.createElement('button');b.className='swbtn '+cls;b.innerHTML=html;b.title=title;b.onclick=fn;return b};
   Object.keys(GAME).forEach(id=>{const x=$('#'+id+' .top .icon-btn');if(!x)return;
-    const b=document.createElement('button');b.className='swbtn';b.innerHTML='🔀 <span>تغيير اللعبة</span>';b.title='تغيير اللعبة';b.onclick=openSw;
-    if(x.parentNode.classList.contains('row'))x.parentNode.insertBefore(b,x);
-    else{const r=document.createElement('div');r.className='row';x.replaceWith(r);r.append(b,x)}});
+    const sw1=mk('','🔀 <span>تغيير اللعبة</span>','تغيير اللعبة',openSw),
+      rs=mk('rsbtn','🔄 <span>إعادة اللعبة</span>','إعادة اللعبة من البداية (الإعدادات واللاعبين)',restart),
+      hm=mk('hmbtn','🏠 <span>البداية</span>','الرجوع لشاشة البداية',goStart);
+    if(!x.parentNode.classList.contains('row')){const r=document.createElement('div');r.className='row';x.replaceWith(r);r.append(x)}
+    x.replaceWith(sw1,rs,hm)});
+  // لو اللعبة شغّالة نتأكد قبل لا تضيع
+  function sure(title,go1){if(!PLAYING.includes(current))return go1();sfx.click();
+    openModal(`<div class="center"><div style="font-size:56px">🔄</div><h2 class="title">${title}</h2><p class="sub">اللعبة الحالية بتنتهي ونتيجتها بتروح</p><div class="spacer"></div>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="srYes">إيه، أكيد</button><button class="btn ghost" id="srNo">لا، كمّلوا</button></div></div>`);
+    $('#srYes').onclick=()=>{closeModal();go1()};$('#srNo').onclick=()=>{sfx.click();closeModal()}}
+  // إعادة اللعبة: ترجع لصفحة إعدادات اللعبة، وألعاب الجوالات ترجع لاختيار «كمبيوتر ولا جوالات»
+  function restart(){const g=GAME[current];sure('نعيد اللعبة من البداية؟',()=>{sfx.click();if(typeof PH!=='undefined'&&PH.on)phClose();go(START[g])})}
+  function goStart(){sure('نرجع لشاشة البداية؟',()=>{sfx.click();go('menu')})}
   function openSw(){const g=GAME[current];sfx.click();
     $$('.swcard[data-x]').forEach(c=>c.style.display=window.owns&&owns(c.dataset.sw)?'':'none');
     $$('.swcard').forEach(c=>{const me=c.dataset.sw===g;c.disabled=me;c.querySelector('.now')?.remove();if(me)c.insertAdjacentHTML('afterbegin','<span class="now">أنتم فيها</span>')});
@@ -1316,7 +1331,7 @@ function irisIn(el){const p=lastPt&&Date.now()-lastPt.t<1500?lastPt:{x:innerWidt
     {ic:'👋',h:'أهلًا بكم في سَمْرة',l:'ثلاث ألعاب جماعية تجمع العايلة على شاشة وحدة. هذي أهم الأشياء اللي تحتاجونها:',it:[
       ['▶️','<b>ابدأ اللعب:</b> من شاشة البداية، وبعدها انزلوا ببكرة الماوس (كل حركة تنقلكم مشهد كامل) لين توصلون للألعاب.'],
       ['🎮','<b>اختيار اللعبة:</b> من قائمة الألعاب، أو من الأزرار في آخر الصفحة.'],
-      ['🔀','<b>داخل اللعبة:</b> زر «تغيير اللعبة» فوق ينقلكم للعبة ثانية، و✕ يرجعكم للبداية.'],
+      ['🔀','<b>داخل اللعبة:</b> فوق على اليسار: «تغيير اللعبة» ينقلكم للعبة ثانية، و«إعادة اللعبة» ترجعكم لإعداداتها واختيار اللاعبين (ولو بالجوالات ترجعكم لاختيار كمبيوتر ولا جوالات)، و«البداية» ترجعكم لشاشة البداية.'],
       ['⚙️','<b>الإعدادات:</b> من شاشة البداية تتحكمون بالموسيقى والمؤثرات ومستوى الصوت وملء الشاشة. والزر الدائري 🎵 تحت على اليسار يطفي الموسيقى بسرعة.']]},
     {ic:'🎲',h:'ألعاب إضافية',l:'وفوقها ألعاب جديدة تنضاف لسمرة:',it:[
       ['🫣','<b>الدخيل:</b> الكل يعرف الكلمة السرية إلا واحد.. اكشفوه قبل لا يعرفها!'],
