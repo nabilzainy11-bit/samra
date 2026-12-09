@@ -166,7 +166,7 @@ function tbReady(){tbScores();const t=TG.turn;
 function tbTurn(){TG.got=0;TG.list=[];
   $('#tbBody').innerHTML=`<div class="xturn">يشرح لـ <b class="c${TG.turn}">${esc(TG.names[TG.turn])}</b></div>`+timerHTML()+`<div id="tbCard"></div><div class="tbact"><button class="btn ok" id="tbOk">✔ صح</button><button class="btn" id="tbSkip">⏭ تخطّي</button><button class="btn no" id="tbFoul">🚫 قالها</button></div>`;
   tbCard();
-  $('#tbOk').onclick=()=>{TG.sc[TG.turn]++;TG.got++;TG.list.push(['✔',TG.cur[0]]);sfx.good();tbScores();tbCard()};
+  $('#tbOk').onclick=()=>{TG.sc[TG.turn]++;TG.got++;TG.list.push(['✔',TG.cur[0]]);sfx.good();okBurst('',{quick:true});tbScores();tbCard()};
   $('#tbSkip').onclick=()=>{TG.list.push(['⏭',TG.cur[0]]);sfx.click();tbCard()};
   $('#tbFoul').onclick=()=>{TG.sc[TG.turn]--;TG.got--;TG.list.push(['🚫',TG.cur[0]]);sfx.bad();tbScores();tbCard()};
   startTimer(TB.time,tbEndTurn)}
@@ -190,7 +190,7 @@ function fQ(){FG.buzz=-1;fScores();const q=FG.qs[FG.i];
 function fBuzz(t){if(!FG||FG.buzz!==-1||current!=='fPlay')return;FG.buzz=t;tone(880,.15,'square',.12);tone(1320,.2,'square',.1,.08);
   $$('.bz').forEach((b,k)=>b.classList.add(k===t?'hit':'lose'));fScores(t);
   $('#fRes').innerHTML=`<b style="color:var(--t${t})">${esc(FG.names[t])}</b> ضغطوا أول! وش جوابكم؟<div class="tbact"><button class="btn ok" data-fa="1">✔ صح</button><button class="btn no" data-fa="0">✖ خطأ</button></div>`;
-  $$('[data-fa]').forEach(b=>b.onclick=()=>{const q=FG.qs[FG.i],right=(b.dataset.fa==='1')===q[1],gets=right?t:1-t;FG.sc[gets]++;right?sfx.good():sfx.bad();fScores(gets);fReveal(right,gets)})}
+  $$('[data-fa]').forEach(b=>b.onclick=()=>{const q=FG.qs[FG.i],right=(b.dataset.fa==='1')===q[1],gets=right?t:1-t;FG.sc[gets]++;right?(sfx.good(),okBurst(`نقطة لـ ${esc(FG.names[gets])}`)):sfx.bad();fScores(gets);fReveal(right,gets)})}
 function fReveal(right,gets){const q=FG.qs[FG.i];
   $('#fRes').innerHTML=`<div class="v" style="color:${q[1]?'var(--good)':'var(--bad)'}">${q[1]?'✔ صح':'✖ خطأ'}</div>${q[2]?`<p class="sub" style="font-size:19px">${q[2]}</p>`:''}
   ${gets<0?'':`<p>${right?'جواب صحيح! ':'غلط! '}النقطة لـ <b style="color:var(--t${gets})">${esc(FG.names[gets])}</b></p>`}
