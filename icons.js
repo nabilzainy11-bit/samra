@@ -88,6 +88,10 @@ const P={
   shock:'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.5" r="1.4"/><circle cx="15" cy="9.5" r="1.4"/><ellipse cx="12" cy="15.5" rx="2" ry="2.6"/>',
   sweat:'<circle cx="12" cy="12" r="9"/><path d="M8 14.2a4.8 4.8 0 0 0 8 0"/><path d="M8 10h2M14 10h2"/><path d="M18.5 4.5s1.6 2 1.6 3a1.6 1.6 0 0 1-3.2 0c0-1 1.6-3 1.6-3z"/>',
   play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  film:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M3 15h18M8 4.5v4.5M16 4.5v4.5M8 15v4.5M16 15v4.5"/>',
+  next:'<path d="M5 6l7 6-7 6z"/><path d="M12 6l7 6-7 6z"/><path d="M20 5.5v13"/>',
+  watch:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/>',
+  alarm:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M4 5.5l3-2.5M20 5.5l-3-2.5"/>',
   dot:'<circle cx="12" cy="12" r="7.5" fill="currentColor" stroke="none"/>'
 };
 /* الإيموجي ← الأيقونة (ولون خاص لو يحتاج) */
@@ -99,7 +103,7 @@ const MAP={'✕':'x','✖':'x','✗':'xc','❌':'xc','✓':'tick','✔':'tick','
  '👋':'hand','📺':'tv','🧩':'puzzle','🔑':'key','🎁':'gift','📶':'signal','🔒':'lock','🔓':'unlock','🔔':'bell','⏳':'hourglass','😱':'shock','😬':'alert',
  '😅':'sweat','👻':'ghost','😴':'sleep','📱':'phone','📷':'camera','💻':'laptop','🌍':'earth','🌐':'globe','🚀':'rocket','🧠':'brain','⚽':'ball',
  '🔬':'micro','🏁':'flag','🕌':'mosque','🏜':'dunes','🐪':'camel','🍲':'pot','🍛':'pot','🏎':'car','📍':'pin','💰':'coins','👷':'helmet','🎨':'palette',
- '🛋':'sofa','▶':'play','🟠':'dot:#ff9a3c','🟢':'dot:#3ddc84'};
+ '🛋':'sofa','▶':'play','🎬':'film','⏭':'next','⏱':'watch','⏰':'alarm','🟠':'dot:#ff9a3c','🟢':'dot:#3ddc84'};
 const svg=(k,col)=>`<svg class="ei ei-${k}" viewBox="0 0 24 24" aria-hidden="true"${col?` style="color:${col}"`:''}>${P[k]}</svg>`;
 const RE=/(\p{Extended_Pictographic}|[✕✖✗✓✔☰⛶▶])[️‍]*/gu;
 const look=ch=>{const v=MAP[ch.replace(/[️‍]/g,'')];if(!v)return null;const[k,c]=v.split(':');return P[k]?{k,c}:null};

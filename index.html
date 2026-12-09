@@ -603,6 +603,49 @@ kbd{display:inline-block;min-width:26px;padding:1px 8px;border-radius:7px;backgr
 .swnote{margin-top:18px;font-size:14px;color:var(--mute)}
 .swclose{margin-top:18px}
 @media (max-width:760px){.swgrid{grid-template-columns:1fr}.swcard{padding:18px;display:flex;align-items:center;gap:14px;text-align:right}.swcard .e{font-size:48px}.swcard h3{margin:0}.swbtn span{display:none}}
+/* ===== لا تقولها! (تمثيل صامت): ستايل سينمائي، ذهبي على بنفسجي غامق ===== */
+.chHero{text-align:center;margin:6px auto 22px}
+.chBadge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;font-weight:700;font-size:15px;color:var(--gold);background:rgba(255,207,92,.1);box-shadow:inset 0 0 0 1px rgba(255,207,92,.35)}
+.chHero h2{font-family:Alexandria;font-weight:900;font-size:clamp(34px,5vw,60px);line-height:1.35;margin:10px 0 4px}
+.chHero h2 em{font-style:normal;color:var(--gold);text-shadow:0 0 30px rgba(255,207,92,.35)}
+.chHero p{color:var(--mute);font-size:18px}
+.cat .cn{display:block;margin-top:4px;font-size:13px;color:var(--mute);font-weight:500}
+.chRules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chRules>div{padding:20px 18px;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.chRules i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;font-size:28px;font-style:normal;color:var(--gold);background:radial-gradient(circle at 50% 35%,rgba(255,207,92,.22),rgba(255,207,92,.04) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,207,92,.4)}
+.chRules b{display:block;font-family:Alexandria;font-size:20px;margin-bottom:4px}.chRules small{color:var(--mute);font-size:14.5px;line-height:1.6}
+@media(max-width:760px){.chRules{grid-template-columns:1fr}}
+.chReady,.chSum{text-align:center;max-width:760px;margin:10px auto 0}
+.chRound{display:inline-block;padding:6px 18px;border-radius:30px;font-weight:700;font-size:15px;color:var(--mute);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
+.chMed{width:120px;height:120px;margin:22px auto 8px;border-radius:50%;display:grid;place-items:center;font-size:58px;color:#fff;animation:chPulse 2.4s ease-in-out infinite}
+.chMed.c0{background:radial-gradient(circle at 50% 30%,#4fe3d4,#0b5e57);box-shadow:0 0 0 6px rgba(46,196,182,.15),0 20px 60px rgba(46,196,182,.35)}
+.chMed.c1{background:radial-gradient(circle at 50% 30%,#ffa184,#8a2a10);box-shadow:0 0 0 6px rgba(255,122,89,.15),0 20px 60px rgba(255,122,89,.35)}
+@keyframes chPulse{50%{transform:scale(1.05)}}
+.chReady h2,.chSum h2{font-family:Alexandria;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.4}
+.chReady h2 b.c0{color:var(--t0)}.chReady h2 b.c1{color:var(--t1)}
+.chWho{color:var(--mute);font-size:19px;margin-top:4px}.chWho b{color:var(--ink,#fff)}
+.chTips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px}
+.chTips span{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:14px;font-weight:600;font-size:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.chGo{font-size:24px;padding:16px 44px}
+/* بطاقة العنوان: مغطاة، تنكشف بالضغط المطوّل (للممثل بس) */
+.chCard{position:relative;width:min(600px,94vw);min-height:230px;margin:16px auto;border-radius:30px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer;
+  background:linear-gradient(160deg,#2a1d66,#140d36);box-shadow:inset 0 0 0 2px rgba(255,207,92,.4),0 30px 80px rgba(0,0,0,.5);animation:pop2 .3s ease-out}
+.chCard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.chCover,.chFace{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .18s,transform .25s}
+.chCover i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:30px;font-style:normal;color:var(--gold);box-shadow:inset 0 0 0 1.5px rgba(255,207,92,.45);background:rgba(255,207,92,.08);margin-bottom:12px}
+.chCover b{font-family:Alexandria;font-size:26px}.chCover small{color:var(--mute);font-size:16px;margin-top:4px}
+.chFace{opacity:0;transform:scale(.96)}
+.chCard.show .chFace{opacity:1;transform:none}.chCard.show .chCover{opacity:0}
+.chType{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:20px;font-size:14px;font-weight:700;color:var(--gold);background:rgba(255,207,92,.12)}
+.chT{font-family:Alexandria;font-weight:900;font-size:clamp(36px,5vw,60px);line-height:1.3;margin-top:12px;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+.chE{color:var(--mute);font-size:18px;margin-top:2px;direction:ltr}
+.chCard.ph{cursor:default}
+.chSum .big{font-family:Alexandria;font-weight:900;font-size:96px;line-height:1.2;color:var(--gold);text-shadow:0 0 40px rgba(255,207,92,.35)}
+.chList{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 26px}
+.chList span{padding:8px 14px;border-radius:14px;font-weight:600;font-size:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.chList .ok{color:#9ff5c6;box-shadow:inset 0 0 0 1px rgba(61,220,132,.45);background:rgba(61,220,132,.08)}
+.chList .foul{color:#ffb3c1;box-shadow:inset 0 0 0 1px rgba(255,77,109,.45);background:rgba(255,77,109,.08)}
+.chList .skip{color:var(--mute)}
 /* أيقونات بدل الإيموجيات (icons.js): خط واحد ولون ذهبي فخم */
 /* أيقونة الراوي (المافيا/الدخيل) تصير ميدالية فوق الجملة */
 .narr>svg.ei:first-child{display:block;margin:0 auto 12px;width:58px;height:58px;padding:15px;border-radius:50%;color:var(--gold);stroke-width:1.6;background:radial-gradient(circle at 50% 35%,rgba(255,207,92,.22),rgba(255,207,92,.04) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,207,92,.45),0 0 34px rgba(255,207,92,.18)}
@@ -610,13 +653,12 @@ kbd{display:inline-block;min-width:26px;padding:1px 8px;border-radius:7px;backgr
 .okfx{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;animation:okBg .3s ease-out both}
 .okfx.out{animation:okOut .38s ease-in forwards}
 @keyframes okBg{from{opacity:0}}@keyframes okOut{to{opacity:0;transform:scale(1.06)}}
-.okhalo{position:absolute;inset:0;backdrop-filter:blur(4px);background:radial-gradient(circle at 50% 46%,rgba(46,211,138,.32),rgba(8,36,28,.7) 38%,rgba(8,6,24,.84) 75%)}
+.okhalo{position:absolute;inset:0;backdrop-filter:blur(4px);background:radial-gradient(circle at 50% 46%,rgba(46,211,138,.32),rgba(8,36,28,.8) 40%,rgba(8,6,24,.9) 75%)}
 .okmed{position:relative;width:min(240px,46vmin);aspect-ratio:1;animation:okPop .6s cubic-bezier(.2,1.5,.35,1) both}
 @keyframes okPop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
 .okmed svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 30px rgba(46,211,138,.55)) drop-shadow(0 14px 30px rgba(0,0,0,.45))}
-.okfill{fill:url(#okf)}
 .okring{fill:none;stroke:url(#okg);stroke-width:5;stroke-dasharray:333;stroke-dashoffset:333;transform:rotate(-90deg);transform-origin:60px 60px;animation:okDraw .55s .05s cubic-bezier(.6,0,.3,1) forwards}
-.oktick{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:72;stroke-dashoffset:72;filter:drop-shadow(0 2px 6px rgba(0,60,30,.6));animation:okDraw .42s .3s cubic-bezier(.5,0,.2,1) forwards}
+.oktick{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));animation:okDraw .42s .3s cubic-bezier(.5,0,.2,1) forwards}
 @keyframes okDraw{to{stroke-dashoffset:0}}
 .okspark{position:absolute;inset:0}
 .okspark i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;background:linear-gradient(145deg,#fff4c8,#ffcf5c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;
@@ -627,6 +669,20 @@ kbd{display:inline-block;min-width:26px;padding:1px 8px;border-radius:7px;backgr
 @keyframes okUp{from{opacity:0;transform:translateY(16px)}}
 .okfx.quick .okhalo{background:radial-gradient(circle at 50% 46%,rgba(46,211,138,.22),transparent 45%)}
 .okfx.quick .okmed{width:min(150px,30vmin)}.okfx.quick .oktxt{font-size:clamp(40px,6vmin,64px)}
+/* خطأ (أحمر، الميدالية تهتز) وسرقة (بنفسجي، قناع حرامي) */
+.okfx.k-no .okhalo{background:radial-gradient(circle at 50% 46%,rgba(255,77,109,.3),rgba(50,8,20,.82) 40%,rgba(10,4,16,.92) 75%)}
+.okfx.k-no .okmed svg{filter:drop-shadow(0 0 30px rgba(255,77,109,.5)) drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.okfx.k-no .okmed{animation:okPop .5s cubic-bezier(.2,1.5,.35,1) both,okShake .45s .62s ease-in-out}
+@keyframes okShake{20%{transform:translateX(-12px) rotate(-4deg)}45%{transform:translateX(10px) rotate(3deg)}70%{transform:translateX(-6px)}90%{transform:translateX(3px)}}
+.okfx.k-no .oktxt{color:#ff8aa0;text-shadow:0 3px 0 #8a0d2a,0 0 34px rgba(255,77,109,.5),0 10px 26px rgba(0,0,0,.5)}
+.okfx.k-no .oksub{color:#ffe1e7;background:rgba(80,10,28,.6);box-shadow:inset 0 0 0 1px rgba(255,77,109,.45)}
+.okfx.k-steal .okhalo{background:radial-gradient(circle at 50% 46%,rgba(150,100,255,.32),rgba(26,10,60,.82) 40%,rgba(8,6,24,.92) 75%)}
+.okfx.k-steal .okmed svg{filter:drop-shadow(0 0 30px rgba(150,100,255,.55)) drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.okfx.k-steal .okmed{animation:okSteal .7s cubic-bezier(.2,1.3,.35,1) both}
+@keyframes okSteal{0%{transform:translateX(-60vw) rotate(-30deg);opacity:0}60%{transform:translateX(3vw) rotate(6deg);opacity:1}}
+.okfx.k-steal .oktick{stroke-width:5.5}
+.okfx.k-steal .oktxt{color:#d9c6ff;text-shadow:0 3px 0 #3d1a8f,0 0 34px rgba(150,100,255,.6),0 10px 26px rgba(0,0,0,.5)}
+.okfx.k-steal .oksub{color:#efe6ff;background:rgba(40,16,90,.6);box-shadow:inset 0 0 0 1px rgba(167,123,255,.5)}
 @media (prefers-reduced-motion:reduce){.okmed,.okspark i,.oktxt,.oksub{animation-duration:.01s}}
 svg.ei.big{color:var(--gold);stroke-width:1.4;filter:drop-shadow(0 0 14px rgba(255,207,92,.3))}
 .stArt svg.ei.big,.gart svg.ei.big,.swcard svg.ei.big{color:inherit;filter:none}
@@ -649,7 +705,7 @@ svg.ei{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.17em;fil
     <button class="swcard s1" data-sw="l"><span class="e">🔠</span><div><h3>خلية الحروف</h3><small>فريقين · وصّل الخلية</small></div></button>
     <button class="swcard s2" data-sw="m"><span class="e">🕵️</span><div><h3>المافيا</h3><small>٥ لاعبين أو أكثر</small></div></button>
     <button class="swcard s3" data-sw="i" data-x="1"><span class="e">🫣</span><div><h3>الدخيل</h3><small>٤ لاعبين أو أكثر</small></div></button>
-    <button class="swcard s4" data-sw="t" data-x="1"><span class="e">🤐</span><div><h3>لا تقولها!</h3><small>فريقين · شرح الكلمات</small></div></button>
+    <button class="swcard s4" data-sw="t" data-x="1"><span class="e">🎭</span><div><h3>لا تقولها!</h3><small>فريقين · تمثيل صامت</small></div></button>
     <button class="swcard s5" data-sw="f" data-x="1"><span class="e">⚡</span><div><h3>صح ولا خطأ</h3><small>فريقين · الأسرع يجاوب</small></div></button>
   </div>
   <p class="swnote" id="swNote"></p>
@@ -727,11 +783,6 @@ svg.ei{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.17em;fil
         <div class="fbase"></div>
       </div>
       <div class="fshadow"></div>
-    </div>
-    <div class="feats" id="feats">
-      <div class="ft"><b>٣</b><span>ألعاب جماعية<small>سؤال وجواب · خلية الحروف · المافيا</small></span></div>
-      <div class="ft"><b id="qCount">+٢٠٠</b><span>سؤال وصورة<small>سيارات، تطبيقات، أعلام وأكثر</small></span></div>
-      <div class="ft"><b>١٠٠٪</b><span>مجانية<small>بلا اشتراك ولا رصيد</small></span></div>
     </div>
   </div></div>
 
@@ -940,9 +991,10 @@ svg.ei{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.17em;fil
   <div id="iBody"></div>
 </section>
 
-<!-- ================= لا تقولها! ================= -->
+<!-- ================= لا تقولها! (تمثيل صامت) ================= -->
 <section class="screen" id="tSetup">
-  <div class="top"><div class="brand"><span class="dot"></span>🤐 لا تقولها!</div><button class="icon-btn" data-go="store">✕</button></div>
+  <div class="top"><div class="brand"><span class="dot"></span>🎭 لا تقولها!</div><button class="icon-btn" data-go="store">✕</button></div>
+  <div class="chHero"><span class="chBadge">🤐 تمثيل صامت</span><h2>مثّلها.. <em>ولا تقولها!</em></h2><p>واحد يجيه فيلم أو مسلسل، ويمثّله لفريقه بيدينه بس.. ولا كلمة وحدة</p></div>
   <div class="panel">
     <div class="row">
       <div class="field"><label>الفريق الأول</label><input id="tbT0" value="الصقور"></div>
@@ -955,17 +1007,21 @@ svg.ei{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.17em;fil
     </div>
   </div>
   <div class="spacer"></div>
-  <div class="panel xrules">
-    <div class="xlbl">طريقة اللعب</div>
-    <p>🗣️ واحد من الفريق يشرح الكلمة لفريقه <b>بدون ما يقول الكلمة نفسها أو الكلمات الممنوعة</b>.</p>
-    <p>🙈 الفريق اللي يخمّن يعطي ظهره للشاشة، والفريق الثاني يراقب الكلمات الممنوعة.</p>
-    <p>✔ كل كلمة صح = نقطة · 🚫 لو قال كلمة ممنوعة = ناقص نقطة · ⏭ تقدرون تتخطون.</p>
+  <div class="panel">
+    <div class="xlbl">وش تبون تمثّلون؟ <span id="tbCatN"></span></div>
+    <div class="cats" id="tbCats"></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="chRules">
+    <div><i>🎬</i><b>الممثل يشوف العنوان</b><small>على جواله، أو على الشاشة بضغطة مطوّلة</small></div>
+    <div><i>🤐</i><b>ممنوع الكلام</b><small>يدين وحركات بس.. لو تكلّم تنقص نقطة</small></div>
+    <div><i>✔</i><b>خمّنوها؟ نقطة</b><small>وتقدرون تتخطّون العنوان الصعب</small></div>
   </div>
   <div class="spacer"></div>
   <div class="center"><button class="btn primary" id="tbStart">يلا نبدأ ←</button></div>
 </section>
 <section class="screen" id="tPlay">
-  <div class="top"><div class="brand"><span class="dot"></span>🤐 لا تقولها!</div><button class="icon-btn" data-go="store">✕</button></div>
+  <div class="top"><div class="brand"><span class="dot"></span>🎭 لا تقولها!</div><button class="icon-btn" data-go="store">✕</button></div>
   <div class="score-row" id="tbScores"></div>
   <div id="tbBody"></div>
 </section>
@@ -1118,7 +1174,6 @@ function confetti(){cf.width=innerWidth;cf.height=innerHeight;const cols=['#ffcf
 /* ================= HOME: حركة المشاهد مع التمرير ================= */
 (function homeStory(){
   const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3);
-  const total=QA_CATEGORIES.reduce((n,c)=>n+c.q.length,0);$('#qCount').textContent='+'+ar(Math.floor(total/10)*10);
   const S={sc2:0,sc4:0},R={sc2:0,sc4:0};let mq=0,mqT=0;
   const prog=id=>{const r=$('#'+id).getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
   let away=false,lastY=-1,idle=0;addEventListener('resize',()=>idle=0);
@@ -1133,10 +1188,9 @@ function confetti(){cf.width=innerWidth;cf.height=innerHeight;const cols=['#ffcf
     let p=S.sc2;$('#hint').style.opacity=1-cl(p*7);const d=1,e=ease(cl((p-.5)/.3));
     const small=innerWidth<760;
     $('#fan').style.transform=`translate(${small?0:e*24}vw,${(d-1)*80}vh)`;
-    $('#f3d').style.transform=`rotateX(-12deg) rotateY(${p*560}deg) scale(${(.7+d*.5)*(small?.8:1)})`;
+    $('#f3d').style.transform=`rotateX(-12deg) rotateY(${p*360}deg) scale(${(.7+d*.5)*(small?.8:1)})`;
     $('#lw1').style.transform=`translateX(${(1-d)*40}vw)`;$('#lw2').style.transform=`translateX(${(d-1)*40}vw)`;
     $('#lw1').style.opacity=$('#lw2').style.opacity=d*(1-e);
-    $$('.ft').forEach((f,i)=>f.classList.toggle('in',p>.55+i*.09));
     // ٣: الألعاب تطلع وحدة وحدة، والشريط الكبير يتحرك مع التمرير
     $$('.grow').forEach(g=>{if(g.getBoundingClientRect().top<innerHeight*1.05)g.classList.add('in')});
     mqT=scrollY*.35;mq+=(mqT-mq)*.1;$('#marq').style.transform=`translateX(${(mq%($('#marq span').offsetWidth||1))}px)`;
@@ -1154,7 +1208,7 @@ function confetti(){cf.width=innerWidth;cf.height=innerHeight;const cols=['#ffcf
   const absTop=el=>el.getBoundingClientRect().top+scrollY;
   function stops(){const vh=innerHeight,s2=$('#sc2');
     const r2=s2.offsetHeight-vh,t2=absTop(s2);
-    const st=[0,t2+r2*.42,t2+r2];
+    const st=[0];   // مشهد الفانوس: ضغطة وحدة تلفّه وتنزل على طول للألعاب
     $$('.grow').forEach(g=>st.push(absTop(g)-(vh-g.offsetHeight)/2));
     st.push(document.documentElement.scrollHeight-vh);
     return st.map(Math.round).sort((a,b)=>a-b)}
@@ -1216,7 +1270,7 @@ function irisIn(el){const p=lastPt&&Date.now()-lastPt.t<1500?lastPt:{x:innerWidt
       ['⚙️','<b>الإعدادات:</b> من شاشة البداية تتحكمون بالموسيقى والمؤثرات ومستوى الصوت وملء الشاشة. والزر الدائري 🎵 تحت على اليسار يطفي الموسيقى بسرعة.']]},
     {ic:'🎲',h:'ألعاب إضافية',l:'وفوقها ألعاب جديدة تنضاف لسمرة:',it:[
       ['🫣','<b>الدخيل:</b> الكل يعرف الكلمة السرية إلا واحد.. اكشفوه قبل لا يعرفها!'],
-      ['🤐','<b>لا تقولها!:</b> اشرح الكلمة لفريقك بدون ما تقول الكلمات الممنوعة.'],
+      ['🎭','<b>لا تقولها!:</b> مثّل الفيلم أو المسلسل لفريقك بيدك بس، بدون ولا كلمة.'],
       ['⚡','<b>صح ولا خطأ:</b> معلومة تطلع، وأسرع فريق يضغط زرّه ويجاوب.']]},
     {ic:'🎯',h:'سؤال وجواب',l:'لعبة فريقين.. الفريق اللي يجمع نقاط أكثر يفوز.',it:[
       ['✍️','اكتبوا اسم الفريقين واختاروا <b>٦ فئات</b>، أو اضغطوا 🎲 اختيار عشوائي.'],
@@ -1333,7 +1387,7 @@ function openQA(ci,k){const cell=QA.cols[ci][k],cat=QA.cats[ci],q=cat.q[cell.i],
     $('#mact').innerHTML=`<button class="btn t${QA.turn}" data-aw="${QA.turn}">✓ صح لـ ${esc(QA.teams[QA.turn].name)} (+${ar(pts)})</button><button class="btn t${o}" data-aw="${o}">⚡ سرقة: ${esc(QA.teams[o].name)} (+${ar(cell.pts)})</button><button class="btn no" data-aw="-1">✗ ما أحد جاوب</button>`;
     $$('[data-aw]').forEach(b=>b.onclick=()=>awardQA(+b.dataset.aw))}}
 function awardQA(w){const{ci,k,dbl}=QA.active,cell=QA.cols[ci][k];
-  if(w>=0){const got=w===QA.turn&&dbl?cell.pts*2:cell.pts;QA.teams[w].score+=got;sfx.good();okBurst(`+${ar(got)} لـ ${esc(QA.teams[w].name)}`)}else sfx.bad();
+  if(w>=0){const got=w===QA.turn&&dbl?cell.pts*2:cell.pts;QA.teams[w].score+=got;sfx.good();const msg=`+${ar(got)} لـ ${esc(QA.teams[w].name)}`;w===QA.turn?okBurst(msg):stealBurst(msg)}else{sfx.bad();noBurst('ما أحد جاوب')}
   cell.used=true;cell.w=w;const used=store.get('used',{});used[cell.cat+':'+cell.i]=1;store.set('used',used);
   QA.turn=1-QA.turn;closeModal();renderQA();if(w>=0){const p=$('#pts'+w);p&&p.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.2,1.4,.3,1)'})}}
 function endQA(){if(current!=='qaBoard')return;const[a,b]=QA.teams;const body=QA.teams.map((t,i)=>`<div class="team t${i}"><div class="nm">${esc(t.name)}</div><div class="pts">${ar(t.score)}</div></div>`).join('');

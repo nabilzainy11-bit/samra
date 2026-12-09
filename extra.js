@@ -153,27 +153,53 @@ function iResult(i){const p=IG.ps[i],intrs=IG.ps.filter(x=>x.intr).map(x=>esc(x.
   else{sfx.bad();iEnd('intr',`${esc(p.name)} طلع بريء 😅 والدخيل كان ${intrs}.. والكلمة «${IG.word}»`)}}
 function iEnd(w,body){showWin({icon:w==='fam'?'🏠':'🫣',kicker:'انتهت الجولة!',title:w==='fam'?'فازت العايلة!':'فاز الدخيل!',body:`<p class="sub" style="font-size:22px;margin-bottom:20px">${body}</p>`,again:()=>go('iSetup')})}
 
-/* ================= 🤐 لا تقولها! ================= */
-const TB={time:60,rounds:3};let TG=null;
-function tbSetupRender(){segRender($('#tbTime'),[45,60,90],TB.time,v=>ar(v)+' ثانية',v=>TB.time=v);segRender($('#tbRounds'),[2,3,4,5],TB.rounds,v=>ar(v),v=>TB.rounds=v)}
-$('#tbStart').onclick=()=>{TG={names:[$('#tbT0').value.trim()||'الفريق الأول',$('#tbT1').value.trim()||'الفريق الثاني'],sc:[0,0],turn:0,done:[0,0],deck:shuffle(TABOO),di:0};go('tPlay');tbReady()};
+/* ================= 🎭 لا تقولها! (تمثيل صامت) ================= */
+const TB={time:90,rounds:3,cats:null};let TG=null;
+const tbPh=()=>typeof phIs==='function'&&phIs('t');
+function tbSetupRender(){segRender($('#tbTime'),[60,90,120],TB.time,v=>ar(v)+' ثانية',v=>TB.time=v);segRender($('#tbRounds'),[2,3,4,5],TB.rounds,v=>ar(v),v=>TB.rounds=v);
+  if(!TB.cats)TB.cats=store.get('tbCats',CHARADES.map(c=>c.id)).filter(id=>CHARADES.some(c=>c.id===id));if(!TB.cats.length)TB.cats=CHARADES.map(c=>c.id);
+  $('#tbCats').innerHTML=CHARADES.map(c=>`<button class="cat ${TB.cats.includes(c.id)?'sel':''}" data-tc="${c.id}"><span class="ic">${c.icon}</span><span class="nm">${c.name}</span><small class="cn">${ar(c.t.length)} عنوان</small></button>`).join('');
+  $('#tbCatN').textContent=`(${ar(TB.cats.length)} من ${ar(CHARADES.length)})`;
+  $$('[data-tc]').forEach(b=>b.onclick=()=>{const id=b.dataset.tc;TB.cats=TB.cats.includes(id)?TB.cats.filter(x=>x!==id):[...TB.cats,id];
+    if(!TB.cats.length){TB.cats=[id];toast('لازم فئة وحدة على الأقل')}store.set('tbCats',TB.cats);sfx.click();tbSetupRender()})}
+const tbDeck=()=>shuffle(CHARADES.filter(c=>TB.cats.includes(c.id)).flatMap(c=>c.t.map(([t,e,k])=>({t,e,k,cat:c.name}))));
+$('#tbStart').onclick=()=>{TG={names:[$('#tbT0').value.trim()||'الفريق الأول',$('#tbT1').value.trim()||'الفريق الثاني'],sc:[0,0],turn:0,done:[0,0],deck:tbDeck(),di:0,ai:[0,0],actor:null};go('tPlay');tbReady()};
 function tbScores(){$('#tbScores').innerHTML=scoreRow(TG.names,TG.sc,TG.turn)}
-function tbReady(){tbScores();const t=TG.turn;
-  $('#tbBody').innerHTML=`<div class="xturn">الدور على <b class="c${t}">${esc(TG.names[t])}</b> · الجولة ${ar(TG.done[t]+1)} من ${ar(TB.rounds)}</div>
-  <div class="tbsum"><div style="font-size:70px">🙈</div><p class="sub" style="font-size:20px;margin-top:8px">اختاروا واحد يشرح.. والباقين من فريقه يعطون ظهرهم للشاشة</p></div>
-  <div class="center"><button class="btn primary" id="tbGo" style="font-size:24px">ابدأ الوقت ⏱</button></div>`;
-  $('#tbGo').onclick=tbTurn}
-function tbTurn(){TG.got=0;TG.list=[];
-  $('#tbBody').innerHTML=`<div class="xturn">يشرح لـ <b class="c${TG.turn}">${esc(TG.names[TG.turn])}</b></div>`+timerHTML()+`<div id="tbCard"></div><div class="tbact"><button class="btn ok" id="tbOk">✔ صح</button><button class="btn" id="tbSkip">⏭ تخطّي</button><button class="btn no" id="tbFoul">🚫 قالها</button></div>`;
-  tbCard();
-  $('#tbOk').onclick=()=>{TG.sc[TG.turn]++;TG.got++;TG.list.push(['✔',TG.cur[0]]);sfx.good();okBurst('',{quick:true});tbScores();tbCard()};
-  $('#tbSkip').onclick=()=>{TG.list.push(['⏭',TG.cur[0]]);sfx.click();tbCard()};
-  $('#tbFoul').onclick=()=>{TG.sc[TG.turn]--;TG.got--;TG.list.push(['🚫',TG.cur[0]]);sfx.bad();tbScores();tbCard()};
-  startTimer(TB.time,tbEndTurn)}
-function tbCard(){if(TG.di>=TG.deck.length){TG.deck=shuffle(TABOO);TG.di=0}TG.cur=TG.deck[TG.di++];const [w,no]=TG.cur;
-  $('#tbCard').innerHTML=`<div class="tbcard"><div class="tbword">${w}</div><div class="tbno"><small>🚫 ممنوع تقول:</small>${no.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
-function tbEndTurn(){const t=TG.turn;TG.done[t]++;
-  $('#tbBody').innerHTML=`<div class="tbsum"><p class="sub" style="font-size:22px">خلص الوقت! ⏰ ${esc(TG.names[t])} جابوا</p><div class="big">${ar(TG.got)}</div><p class="sub" style="max-width:760px;margin:0 auto;line-height:1.9">${TG.list.map(([a,b])=>a+' '+b).join(' · ')||'ولا كلمة 😅'}</p></div><div class="center"><button class="btn primary" id="tbNext">كمّل ←</button></div>`;
+/* بوضع الجوالات: الممثل يتغيّر كل دور بين لاعبين الفريق */
+function tbActor(t){if(!tbPh())return null;const m=PH.ps.filter(p=>p.team===t);return m.length?m[TG.ai[t]%m.length]:null}
+function tbReady(){tbScores();const t=TG.turn,a=TG.actor=tbActor(t);
+  $('#tbBody').innerHTML=`<div class="chReady"><div class="chRound">الجولة ${ar(TG.done[t]+1)} من ${ar(TB.rounds)}</div>
+    <div class="chMed c${t}">🎭</div><h2>الدور على <b class="c${t}">${esc(TG.names[t])}</b></h2>
+    ${a?`<p class="chWho">الممثل: <b>${esc(a.name)}</b> · العنوان بيجيه على جواله</p>`:`<p class="chWho">اختاروا واحد يمثّل، ويوقف قدام فريقه بحيث يشوف الشاشة</p>`}
+    <div class="chTips"><span>🤐 ممنوع الكلام</span><span>👀 «${esc(TG.names[1-t])}» يراقبون</span><span>⏳ ${ar(TB.time)} ثانية</span></div>
+    <button class="btn primary chGo" id="tbGo">ابدأ الوقت ▶</button></div>`;
+  $('#tbGo').onclick=tbTurn;
+  if(tbPh())PH.ps.forEach(p=>phSend(p,p===a?{v:'msg',icon:'🎭',title:'دورك تمثّل!',text:'أول ما يبدأ الوقت يجيك العنوان هنا.. مثّله بيدك بدون ولا كلمة'}
+    :p.team===t?{v:'msg',icon:'👀',title:'فريقك بيمثّل',text:(a?a.name:'الممثل')+' بيمثّل لكم.. خمّنوا بصوت عالي!'}
+    :{v:'msg',icon:'🤐',title:'دور «'+TG.names[t]+'»',text:'راقبوا الممثل: لو تكلّم تنقص عليهم نقطة'}))}
+function tbTurn(){TG.got=0;TG.list=[];const t=TG.turn;
+  $('#tbBody').innerHTML=`<div class="xturn">يمثّل لـ <b class="c${t}">${esc(TG.names[t])}</b>${TG.actor?` · ${esc(TG.actor.name)}`:''}</div>`+timerHTML()+`<div id="tbCard"></div>
+    <div class="tbact"><button class="btn ok" id="tbOk">✔ جابوها</button><button class="btn" id="tbSkip">⏭ تخطّي</button><button class="btn no" id="tbFoul">🤐 تكلّم!</button></div>`;
+  $('#tbOk').onclick=()=>tbMark('ok');$('#tbSkip').onclick=()=>tbMark('skip');$('#tbFoul').onclick=()=>tbMark('foul');
+  tbCard();startTimer(TB.time,tbEndTurn)}
+function tbMark(k){if(!TG||!TG.cur||current!=='tPlay'||!$('#tbCard'))return;const t=TG.turn;
+  if(k==='ok'){TG.sc[t]++;TG.got++;sfx.good();okBurst('',{quick:true})}
+  else if(k==='foul'){TG.sc[t]--;TG.got--;sfx.bad();noBurst('تكلّم! ناقص نقطة',{quick:true})}else sfx.click();
+  TG.list.push([k,TG.cur.t]);tbScores();tbCard()}
+function tbCard(){if(TG.di>=TG.deck.length){TG.deck=tbDeck();TG.di=0}const c=TG.cur=TG.deck[TG.di++],a=TG.actor,type=c.k==='s'?'مسلسل':'فيلم';
+  const face=`<div class="chFace"><span class="chType">${c.k==='s'?'📺':'🎬'} ${type} · ${esc(c.cat)}</span><div class="chT">${esc(c.t)}</div>${c.e?`<div class="chE">${esc(c.e)}</div>`:''}</div>`;
+  $('#tbCard').innerHTML=a?`<div class="chCard ph"><div class="chCover"><i>📱</i><b>العنوان على جوال ${esc(a.name)}</b><small>مثّله بيدك.. ولا كلمة</small></div></div>`
+    :`<div class="chCard" id="chHold">${face}<div class="chCover"><i>🎬</i><b>للممثل بس</b><small>اضغط مطوّلًا على البطاقة وشوف العنوان</small></div></div>`;
+  const h=$('#chHold');if(h){const on=e=>{e.preventDefault();h.classList.add('show')},off=()=>h.classList.remove('show');
+    h.onpointerdown=on;h.onpointerup=h.onpointerleave=h.onpointercancel=off;h.oncontextmenu=e=>e.preventDefault()}
+  if(a){phSend(a,{v:'act',title:c.t,sub:c.e,type,kind:c.k,cat:c.cat});
+    PH.onAct=(pp,id,val)=>{if(id==='act'&&TG.actor&&pp.pid===TG.actor.pid)tbMark(val?'ok':'skip')}}}
+function tbEndTurn(){const t=TG.turn;TG.done[t]++;TG.ai[t]++;TG.cur=null;if(tbPh())PH.onAct=null;
+  const ic={ok:'✔',skip:'⏭',foul:'🤐'};
+  $('#tbBody').innerHTML=`<div class="chSum"><div class="chRound">خلص الوقت!</div><h2>«${esc(TG.names[t])}» جابوا</h2><div class="big">${ar(Math.max(0,TG.got))}</div>
+    <div class="chList">${TG.list.map(([k,x])=>`<span class="${k}">${ic[k]} ${esc(x)}</span>`).join('')||'<span class="skip">ولا عنوان هالمرة</span>'}</div>
+    <button class="btn primary" id="tbNext">كمّل ←</button></div>`;
+  if(tbPh())PH.ps.forEach(p=>phSend(p,{v:'msg',icon:'⏳',title:'خلص الوقت!',text:`«${TG.names[t]}» جابوا ${ar(Math.max(0,TG.got))} — ${TG.names[0]} ${ar(TG.sc[0])} · ${TG.names[1]} ${ar(TG.sc[1])}`}));
   $('#tbNext').onclick=()=>{if(TG.done[0]>=TB.rounds&&TG.done[1]>=TB.rounds){teamWin(TG.names,TG.sc,()=>go('tSetup'));return}TG.turn=1-TG.turn;tbReady()}}
 
 /* ================= ⚡ صح ولا خطأ ================= */
@@ -186,11 +212,11 @@ function fQ(){FG.buzz=-1;fScores();const q=FG.qs[FG.i];
   <div class="buzz"><button class="bz t0" data-bz="0">${esc(FG.names[0])}<br><kbd>L</kbd></button><button class="bz t1" data-bz="1">${esc(FG.names[1])}<br><kbd>A</kbd></button></div>
   <div id="fRes" class="tfres"><span class="sub">مين الأسرع؟ اضغطوا زرّكم! ⚡</span><div class="tbact"><button class="btn sm ghost" id="fSkip">ما أحد يعرف ⏭</button></div></div>`;
   $$('[data-bz]').forEach(b=>b.onclick=()=>fBuzz(+b.dataset.bz));
-  $('#fSkip').onclick=()=>{FG.buzz=2;$$('.bz').forEach(b=>b.classList.add('lose'));fReveal(null,-1)}}
+  $('#fSkip').onclick=()=>{FG.buzz=2;$$('.bz').forEach(b=>b.classList.add('lose'));noBurst("ما أحد جاوب");fReveal(null,-1)}}
 function fBuzz(t){if(!FG||FG.buzz!==-1||current!=='fPlay')return;FG.buzz=t;tone(880,.15,'square',.12);tone(1320,.2,'square',.1,.08);
   $$('.bz').forEach((b,k)=>b.classList.add(k===t?'hit':'lose'));fScores(t);
   $('#fRes').innerHTML=`<b style="color:var(--t${t})">${esc(FG.names[t])}</b> ضغطوا أول! وش جوابكم؟<div class="tbact"><button class="btn ok" data-fa="1">✔ صح</button><button class="btn no" data-fa="0">✖ خطأ</button></div>`;
-  $$('[data-fa]').forEach(b=>b.onclick=()=>{const q=FG.qs[FG.i],right=(b.dataset.fa==='1')===q[1],gets=right?t:1-t;FG.sc[gets]++;right?(sfx.good(),okBurst(`نقطة لـ ${esc(FG.names[gets])}`)):sfx.bad();fScores(gets);fReveal(right,gets)})}
+  $$('[data-fa]').forEach(b=>b.onclick=()=>{const q=FG.qs[FG.i],right=(b.dataset.fa==='1')===q[1],gets=right?t:1-t;FG.sc[gets]++;right?(sfx.good(),okBurst(`نقطة لـ ${esc(FG.names[gets])}`)):(sfx.bad(),noBurst(`النقطة لـ ${esc(FG.names[gets])}`));fScores(gets);fReveal(right,gets)})}
 function fReveal(right,gets){const q=FG.qs[FG.i];
   $('#fRes').innerHTML=`<div class="v" style="color:${q[1]?'var(--good)':'var(--bad)'}">${q[1]?'✔ صح':'✖ خطأ'}</div>${q[2]?`<p class="sub" style="font-size:19px">${q[2]}</p>`:''}
   ${gets<0?'':`<p>${right?'جواب صحيح! ':'غلط! '}النقطة لـ <b style="color:var(--t${gets})">${esc(FG.names[gets])}</b></p>`}

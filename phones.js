@@ -5,12 +5,14 @@ const PH={on:false,game:null,room:null,key:null,kraw:'',cli:null,ps:[],locked:fa
 const PH_GAME={
   m:{name:'المافيا',icon:'🕵️',setup:'mSetup',min:5,screens:['mSetup','mReveal','mGame']},
   i:{name:'الدخيل',icon:'🫣',setup:'iSetup',min:4,screens:['iSetup','iReveal','iPlay']},
-  f:{name:'صح ولا خطأ',icon:'⚡',setup:'fSetup',min:2,screens:['fSetup','fPlay']}};
-const SETUP2G={mSetup:'m',iSetup:'i',fSetup:'f'};
+  f:{name:'صح ولا خطأ',icon:'⚡',setup:'fSetup',min:2,screens:['fSetup','fPlay']},
+  t:{name:'لا تقولها!',icon:'🎭',setup:'tSetup',min:2,screens:['tSetup','tPlay']}};
+const TEAMG=g=>g==='f'||g==='t';   // ألعاب الفريقين: كل لاعب يختار فريقه من جواله
+const SETUP2G={mSetup:'m',iSetup:'i',fSetup:'f',tSetup:'t'};
 let phSkip=false;
 const phIs=g=>PH.on&&PH.game===g;
 const phP=x=>PH.ps.find(p=>p.pid===x.pid)||{pid:x.pid};
-const tName=t=>($(t?'#fT1':'#fT0').value.trim()||(t?'الفريق الثاني':'الفريق الأول'));
+const tName=t=>($(PH.game==='t'?(t?'#tbT1':'#tbT0'):(t?'#fT1':'#fT0')).value.trim()||(t?'الفريق الثاني':'الفريق الأول'));
 
 /* ---------- اختيار: كمبيوتر ولا جوالات ---------- */
 function phAsk(g){const G=PH_GAME[g];
@@ -39,8 +41,8 @@ async function qrRender(){$('#lbCode').textContent=PH.room;$('#lbUrl').textConte
 /* ---------- الرسائل ---------- */
 async function phSend(p,view){if(!PH.cli)return;if(PH.ps.includes(p))p.view=view;PH.cli.publish(SNET.base(PH.room)+'d/'+p.pid,await SNET.enc(PH.key,{view}))}
 function phHome(p){
-  if(PH.game==='f'&&p.team==null)return {v:'pick',id:'team',instant:true,icon:'⚡',title:'اختر فريقك',opts:[[0,tName(0),'t0'],[1,tName(1),'t1']]};
-  return {v:'msg',icon:'✅',title:'أهلًا '+p.name+'!',text:PH.game==='f'?'أنت في فريق «'+tName(p.team)+'».. انتظر المقدّم يبدأ':'انتظر المقدّم يبدأ اللعبة'}}
+  if(TEAMG(PH.game)&&p.team==null)return {v:'pick',id:'team',instant:true,icon:'⚡',title:'اختر فريقك',opts:[[0,tName(0),'t0'],[1,tName(1),'t1']]};
+  return {v:'msg',icon:'✅',title:'أهلًا '+p.name+'!',text:TEAMG(PH.game)?'أنت في فريق «'+tName(p.team)+'».. انتظر المقدّم يبدأ':'انتظر المقدّم يبدأ اللعبة'}}
 async function phIn(m){let o;try{o=await SNET.dec(PH.key,m)}catch{return}if(!o||!o.pid)return;const p=PH.ps.find(x=>x.pid===o.pid);
   if(o.t==='hello'){if(p)phSend(p,p.view||phHome(p));else phSend({pid:o.pid},PH.locked?{v:'msg',icon:'⛔',title:'اللعبة بدأت',text:'انتظروا الجولة الجاية'}:{v:'join'});return}
   if(o.t==='join'){if(!p&&PH.locked){phSend({pid:o.pid},{v:'msg',icon:'⛔',title:'اللعبة بدأت',text:'انتظروا الجولة الجاية'});return}
@@ -52,12 +54,12 @@ async function phIn(m){let o;try{o=await SNET.dec(PH.key,m)}catch{return}if(!o||
 
 /* ---------- الغرفة (اللوبي) ---------- */
 function lobbyRender(){if(!PH.on)return;const G=PH_GAME[PH.game];$('#lbTitle').textContent=G.icon+' '+G.name+' · غرفة الجوالات';
-  $('#lbTeams').innerHTML=PH.game==='f'?[0,1].map(t=>`<span style="box-shadow:inset 0 0 0 2px var(--t${t})">${esc(tName(t))}: ${ar(PH.ps.filter(p=>p.team===t).length)}</span>`).join(''):'';
+  $('#lbTeams').innerHTML=TEAMG(PH.game)?[0,1].map(t=>`<span style="box-shadow:inset 0 0 0 2px var(--t${t})">${esc(tName(t))}: ${ar(PH.ps.filter(p=>p.team===t).length)}</span>`).join(''):'';
   $('#lbList').innerHTML=PH.ps.length?PH.ps.map((p,i)=>`<span class="lbp ${p.team!=null?'t'+p.team:''}">${esc(p.name)}<button data-kick="${i}" title="طرد">✕</button></span>`).join(''):'<span class="empty">لسّا ما دخل أحد.. صوّروا الباركود 📷</span>';
   $$('[data-kick]').forEach(b=>b.onclick=()=>{const p=PH.ps.splice(+b.dataset.kick,1)[0];phSend({pid:p.pid},{v:'msg',icon:'👋',title:'طلعت من الغرفة'});lobbyRender()});
-  const n=PH.ps.length,ok=PH.game==='f'?PH.ps.some(p=>p.team===0)&&PH.ps.some(p=>p.team===1):n>=G.min;
+  const n=PH.ps.length,ok=TEAMG(PH.game)?PH.ps.some(p=>p.team===0)&&PH.ps.some(p=>p.team===1):n>=G.min;
   $('#lbStart').disabled=!ok;
-  $('#lbHint').textContent=ok?`${ar(n)} لاعبين جاهزين ✓`:PH.game==='f'?'لازم يكون فيه لاعب واحد على الأقل في كل فريق':`تحتاجون ${ar(G.min)} لاعبين على الأقل (دخل ${ar(n)})`}
+  $('#lbHint').textContent=ok?`${ar(n)} لاعبين جاهزين ✓`:TEAMG(PH.game)?'لازم يكون فيه لاعب واحد على الأقل في كل فريق':`تحتاجون ${ar(G.min)} لاعبين على الأقل (دخل ${ar(n)})`}
 $('#lbStart').onclick=()=>{sfx.click();PH.locked=true;const g=PH.game,names=PH.ps.map(p=>p.name);
   if(g==='m'){players=names;mafiaN=Math.max(1,Math.round(names.length/4))}
   if(g==='i')iPlayers=names;
