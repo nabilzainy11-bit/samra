@@ -8,14 +8,16 @@ function dress(b,k){
   if(b.dataset.ui)return;b.dataset.ui=1;b.style.setProperty('--i',k);
   const name=b.textContent.trim();
   const who=b.hasAttribute('data-p')||b.hasAttribute('data-ip');
-  b.innerHTML=(who?`<span class="av" style="--h:${hue(name)}">${name.replace(/^ال(?=..)/,'').charAt(0).replace(/[<>&"]/g,'')}</span>`:'')+
-    `<span class="pn">${b.innerHTML}</span><span class="rd">${TICK}</span>`;
+  b.innerHTML='<span class="pcx">'+(who?`<span class="av" style="--h:${hue(name)}">${name.replace(/^ال(?=..)/,'').charAt(0).replace(/[<>&"]/g,'')}</span>`:'')+
+    `<span class="pn">${b.innerHTML}</span><span class="rd">${TICK}</span></span>`;
   if(who)b.classList.add('pl');
   if(b.classList.contains('dead'))b.querySelector('.pn').insertAdjacentHTML('beforeend','<small>خرج من اللعبة</small>');
 }
 function scan(root){if(root.nodeType!==1)return;
   const g=root.matches&&root.matches('.pgrid,.guess')?[root]:[...root.querySelectorAll('.pgrid,.guess')];
-  g.forEach(grid=>[...grid.querySelectorAll('.pbtn')].forEach(dress))}
+  g.forEach(grid=>{const bs=[...grid.querySelectorAll('.pbtn')];bs.forEach(dress);
+    /* عدد الأعمدة عشان الصفوف تكون متوازنة وما تبقى بطاقة لحالها */
+    const n=bs.length;grid.style.setProperty('--cc',[1,1,2,3,2,3,3,4,4,3,5,4,4][n]||5)})}
 function start(){scan(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scan))).observe(document.body,{childList:true,subtree:true})}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 
